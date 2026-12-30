@@ -1,0 +1,13 @@
+
+  MEASURING PERFORMANCE DELTA — LAB 1: LATENCY HIDING
+  ------------------------------------------------------------------------
+  WAN 1 chiều   | RTT    | Task1 dữ liệu SAI | Task2 dữ liệu SAI  | Delta    | Task1 hợp lệ    | Task2 hợp lệ
+  ------------------------------------------------------------------------
+          0 ms |    0 ms |            44.3 ms |             0.0 ms |  44.2 ms |       29.2 ms |       28.0 ms
+         50 ms |  100 ms |           124.4 ms |             0.0 ms | 124.4 ms |      125.5 ms |      125.4 ms
+        150 ms |  300 ms |           311.6 ms |             0.0 ms | 311.5 ms |      314.7 ms |      311.9 ms
+        400 ms |  800 ms |           816.9 ms |             0.0 ms | 816.9 ms |      813.6 ms |      811.3 ms
+
+  Đã ghi kết quả thô vào: results.json
+  Delta tăng theo độ trễ WAN → client-side validation cắt được hẳn một vòng khứ hồi.
+

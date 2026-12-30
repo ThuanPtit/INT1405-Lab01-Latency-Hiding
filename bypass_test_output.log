@@ -1,0 +1,46 @@
+==============================================================================
+  LAB 01 - KIỂM CHỨNG CHỐNG GIẢ MẠO TỪ CLIENT (SERVER RE-VALIDATION)
+==============================================================================
+Server chạy tại http://127.0.0.1:57997 (độ trễ giả lập 5 ms/chiều)
+Mọi request dưới đây đi thẳng tới server, KHÔNG qua validate của form.
+
+[CASE] Dữ liệu sai gửi thẳng, bỏ qua validate client
+  Gửi     : {"fullName":"A","email":"thuan@example","phone":"12345","sport":"","password":"abc","confirmPassword":"abcd","agree":fal...
+  Nhận    : HTTP 422 | ok=false | lỗi=[fullName, email, phone, password, sport, agree, confirmPassword]
+  Kỳ vọng : HTTP 422 | có lỗi ở [fullName, email, phone, sport, password, confirmPassword, agree]
+  Kết quả : PASS
+
+[CASE] Payload rỗng {} (giả mạo tối thiểu)
+  Gửi     : {}
+  Nhận    : HTTP 422 | ok=false | lỗi=[fullName, email, phone, password, sport, agree, confirmPassword]
+  Kỳ vọng : HTTP 422 | có lỗi ở [fullName, email, phone, sport, password, agree]
+  Kết quả : PASS
+
+[CASE] Giả mạo kiểu dữ liệu: agree = "true" (chuỗi), sport lạ, phone chứa chữ
+  Gửi     : {"fullName":"Lê Bá Thuần","email":"thuan@example.com","phone":"086268085a","sport":"BONG_CHAY","password":"abc12345","co...
+  Nhận    : HTTP 422 | ok=false | lỗi=[phone, sport, agree]
+  Kỳ vọng : HTTP 422 | có lỗi ở [phone, sport, agree]
+  Kết quả : PASS
+
+[CASE] Hợp lệ về định dạng nhưng confirmPassword khác password
+  Gửi     : {"fullName":"Lê Bá Thuần","email":"thuan@example.com","phone":"0862680850","sport":"BONG_DA","password":"abc12345","conf...
+  Nhận    : HTTP 422 | ok=false | lỗi=[confirmPassword]
+  Kỳ vọng : HTTP 422 | có lỗi ở [confirmPassword]
+  Kết quả : PASS
+
+[CASE] JSON hỏng (không phải object hợp lệ)
+  Gửi     : {not-valid-json
+  Nhận    : HTTP 400 | ok=false | lỗi=[_form]
+  Kỳ vọng : HTTP 400 | có lỗi ở [_form]
+  Kết quả : PASS
+
+[CASE] Dữ liệu hợp lệ gửi thẳng (đối chứng)
+  Gửi     : {"fullName":"Lê Bá Thuần","email":"thuan@example.com","phone":"0862680850","sport":"BONG_DA","password":"abc12345","conf...
+  Nhận    : HTTP 201 | ok=true | lỗi=[]
+  Kỳ vọng : HTTP 201
+  Kết quả : PASS
+
+==============================================================================
+KẾT LUẬN: PASS toàn bộ. Server từ chối mọi dữ liệu sai hoặc giả mạo.
+Validate tại client chỉ để giảm độ trễ; server vẫn là nơi phán quyết cuối cùng.
+==============================================================================

@@ -1,0 +1,50 @@
+{
+  "measuredAt": "2026-12-30T10:31:24.930Z",
+  "runsPerCase": 5,
+  "rows": [
+    {
+      "oneWayLatencyMs": 0,
+      "roundTripMs": 0,
+      "serverBadMs": 48.807819999999985,
+      "serverGoodMs": 31.753579999999992,
+      "serverRequestsForBadData": 1,
+      "clientBadMs": 0.01594000000000051,
+      "clientGoodMs": 31.63804,
+      "clientRequestsForBadData": 0,
+      "deltaBadMs": 48.791879999999985
+    },
+    {
+      "oneWayLatencyMs": 50,
+      "roundTripMs": 100,
+      "serverBadMs": 127.93198000000002,
+      "serverGoodMs": 124.88401999999999,
+      "serverRequestsForBadData": 1,
+      "clientBadMs": 0.013899999999875946,
+      "clientGoodMs": 125.26331999999998,
+      "clientRequestsForBadData": 0,
+      "deltaBadMs": 127.91808000000015
+    },
+    {
+      "oneWayLatencyMs": 150,
+      "roundTripMs": 300,
+      "serverBadMs": 313.5412000000001,
+      "serverGoodMs": 313.74561999999986,
+      "serverRequestsForBadData": 1,
+      "clientBadMs": 0.020680000000174913,
+      "clientGoodMs": 314.37693999999993,
+      "clientRequestsForBadData": 0,
+      "deltaBadMs": 313.5205199999999
+    },
+    {
+      "oneWayLatencyMs": 400,
+      "roundTripMs": 800,
+      "serverBadMs": 824.1709600000002,
+      "serverGoodMs": 815.7336199999996,
+      "serverRequestsForBadData": 1,
+      "clientBadMs": 0.02193999999872176,
+      "clientGoodMs": 826.0482599999996,
+      "clientRequestsForBadData": 0,
+      "deltaBadMs": 824.1490200000014
+    }
+  ]
+}

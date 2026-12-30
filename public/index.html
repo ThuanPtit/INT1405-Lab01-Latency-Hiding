@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 1 — Architecting Latency Hiding</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Practical Lab: Architecting Latency Hiding</h1>
+        <p class="mission">
+          <strong>The Mission:</strong> thiết kế hệ thống client–server để <em>giấu</em> độ trễ WAN,
+          giữ vững “The Illusion of One”. Bật/tắt validate tại client và tự đo sự khác biệt.
+        </p>
+        <p class="latency-badge" id="latencyBadge">Đang tải cấu hình độ trễ…</p>
+      </header>
+
+      <section class="panel">
+        <h2>Chế độ kiểm tra</h2>
+        <label class="mode">
+          <input type="radio" name="mode" value="server" checked />
+          <span>
+            <strong>Task 1 — Chỉ validate ở server</strong>
+            <small>Mọi lỗi phải đi hết một vòng WAN mới biết. Đây là hiện trường gây ra “Slow Round-Trip Penalty”.</small>
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="client" />
+          <span>
+            <strong>Task 2 — Validate tại client trước khi gửi</strong>
+            <small>Luật được ship xuống client bằng JavaScript → phản hồi tức thì, không tốn round-trip. Server vẫn kiểm tra lại (nguồn sự thật cuối cùng).</small>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Form đăng ký</h2>
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="fullName">Họ tên</label>
+            <input id="fullName" name="fullName" value="Lê Bá Thuần" autocomplete="off" />
+            <p class="error" data-error-for="fullName"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" value="thuan@example" autocomplete="off" />
+            <p class="error" data-error-for="email"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" name="phone" value="0862680850" autocomplete="off" />
+            <p class="error" data-error-for="phone"></p>
+          </div>
+
+          <div class="field">
+            <label for="sport">Môn thể thao</label>
+            <select id="sport" name="sport">
+              <option value="">— Chọn môn —</option>
+              <option value="BONG_DA">Bóng đá</option>
+              <option value="CAU_LONG">Cầu lông</option>
+              <option value="PICKLEBALL">Pickleball</option>
+              <option value="TENNIS">Tennis</option>
+            </select>
+            <p class="error" data-error-for="sport"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Mật khẩu</label>
+            <input id="password" name="password" type="password" value="abc123" autocomplete="off" />
+            <p class="error" data-error-for="password"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Nhập lại mật khẩu</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" value="abc1234" autocomplete="off" />
+            <p class="error" data-error-for="confirmPassword"></p>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" id="agree" name="agree" />
+            <span>Tôi đồng ý với điều khoản sử dụng</span>
+          </label>
+          <p class="error" data-error-for="agree"></p>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">Đăng ký</button>
+            <button type="button" id="resetBtn" class="ghost">Xoá log đo</button>
+          </div>
+        </form>
+
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="panel">
+        <h2>Task 3 — Bảng đo (điền vào báo cáo)</h2>
+        <p class="hint">
+          Mỗi lần bấm Đăng ký là một mẫu đo. Thử cả 2 chế độ, giữ nguyên dữ liệu sai để so sánh công bằng.
+        </p>
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Chế độ</th>
+              <th>Dữ liệu</th>
+              <th>Thời gian phản hồi (ms)</th>
+              <th>Request gửi lên server</th>
+              <th>Kết quả</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="hint" id="summary">Chưa có mẫu đo nào.</p>
+      </section>
+    </main>
+
+    <script src="rules.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
