@@ -1,7 +1,7 @@
 ==============================================================================
   LAB 01 - KIỂM CHỨNG CHỐNG GIẢ MẠO TỪ CLIENT (SERVER RE-VALIDATION)
 ==============================================================================
-Server chạy tại http://127.0.0.1:57997 (độ trễ giả lập 5 ms/chiều)
+Server chạy tại http://127.0.0.1:52641 (độ trễ giả lập 5 ms/chiều)
 Mọi request dưới đây đi thẳng tới server, KHÔNG qua validate của form.
 
 [CASE] Dữ liệu sai gửi thẳng, bỏ qua validate client

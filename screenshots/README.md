@@ -1,17 +1,9 @@
-# Ảnh minh chứng — LAB 01
+# Ảnh chụp màn hình
 
-Thư mục này đang **trống** (chưa có ảnh thực tế). Chụp trên máy của bạn rồi lưu đúng tên dưới đây.
+Ảnh do sinh viên chụp từ lần chạy thật trên máy (Windows 11, terminal trong VS Code / PowerShell).
 
-| Tệp | Cách chụp | Phải thấy gì |
-|---|---|---|
-| `client-validation.png` | Chạy `node server.js`, mở `http://localhost:4321`, chọn chế độ *Validate tại client*, nhập dữ liệu sai, bấm Đăng ký; chụp cả trình duyệt (mở F12 → tab Network) | Lỗi đỏ hiện ngay trên form; bảng log có thời gian ≈ 0 ms; tab Network **không có request** `/api/register` |
-| `server-validation.png` | Mở PowerShell trong `lab1_latency_hiding`, chạy `node bypass_test.js`; chụp cửa sổ terminal | Các dòng `Kết quả : PASS` và `KẾT LUẬN: PASS toàn bộ...` |
-| `measure-latency.png` | Chạy `node measure.js`; chụp bảng kết quả | Bảng 4 mức WAN với `Task 2 dữ liệu SAI = 0.0 ms` và Delta tăng dần |
+`lab1.png` — trình duyệt mở form đăng ký tại http://localhost:4321: form báo lỗi validation và bảng kết luận "Đã bị bác — Thời gian người dùng phải chờ 315.3 ms, Request gửi lên server: CÓ, Đã đi 0/0 request thật".
+- `lab1Terminal.png` — VS Code + terminal `node measure.js`: bảng đo 4 mức WAN, cột Task 1/Task 2/Delta, dòng "Đã ghi kết quả thô vào: results.json".
+- `measure_latency.png` — PowerShell `node bypass_test.js`: 6 ca PASS, kết luận server tự kiểm chứng chống giả mạo từ client.
 
-## Cách chụp nhanh trên Windows
-
-1. `Win + Shift + S` → chọn vùng → lưu vào thư mục này với tên đúng bảng trên.
-2. Hoặc `Win + PrtSc` (chụp toàn màn hình, ảnh vào `Pictures\Screenshots`), rồi copy sang đây và đổi tên.
-3. Sau khi có ảnh: mở `../README.md`, mục 11, thay ghi chú bằng `![mô tả](screenshots/client-validation.png)` v.v.
-
-Không dùng ảnh từ Internet hoặc ảnh dựng lại từ kết quả không chạy.
+Mô tả chi tiết lệnh, kết quả và file sinh ra: xem mục 11 trong `README.md` ở thư mục lab.

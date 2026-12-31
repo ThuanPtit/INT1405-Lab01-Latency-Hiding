@@ -119,3 +119,28 @@ node bypass_test.js
 | `EADDRINUSE` port 4321      | Cổng đang bận → `$env:PORT=4322; node server.js`      |
 | Trình duyệt hiện form cũ    | `Ctrl+F5` (cache JS/CSS)                              |
 | Console tiếng Việt lỗi font | Trong PowerShell: `chcp 65001`                        |
+
+## 11. Kết quả thực thi và ảnh chụp màn hình
+
+Chương trình đã chạy thật trên máy (Node.js v22/v24, Windows 11), ảnh chụp nằm trong `screenshots/`:
+
+| Ảnh | Chạy lệnh gì | Kết quả thấy trong ảnh | File sinh ra |
+| --- | --- | --- | --- |
+| `screenshots/lab1.png` | `node server.js` rồi mở `http://localhost:4321` trên trình duyệt, bấm Đăng ký với dữ liệu sai | Form báo lỗi ngay trên trang; bảng kết luận: **"Đã bị bác — Thời gian người dùng phải chờ: 315.3 ms | Request gửi lên server: CÓ (1 round trip WAN) | Đã đi 0/0 request thật"**; panel kết quả Task 3 hiện bảng đo 4 mức WAN | Không sinh file (log nằm trong console server) |
+| `screenshots/lab1Terminal.png` | `node measure.js` | In bảng so sánh 4 mức WAN 0 / 50 / 150 / 400 ms (Task 1 đi 150–400 ms, Task 2 dữ liệu sai ≈ 0.0 ms), cột Delta tăng theo WAN, cuối dòng **"Đã ghi kết quả thô vào: results.json"** | `results.json` |
+| `screenshots/measure_latency.png` | `node bypass_test.js` | 6 ca kiểm chứng server chống giả mạo: (1) body rỗng → 400, (2) payload `{}` → 400, (3) giả mạo kiểu dữ liệu → 400, (4) hợp lệ nhưng `confirmPassword` khác → 400, (5) JSON hỏng → 400, (6) dữ liệu hợp lệ → 201; cuối dòng `KẾT LUẬN: PASS` | `bypass_test_output.log` |
+
+- `trace_output.log`: log console đầy đủ của một lần chạy demo.
+- `node server.js` in ra console `Server đang chạy tại http://localhost:4321`; đổi độ trễ bằng `$env:WAN_LATENCY_MS=...`.
+
+## 12. Dữ liệu mẫu, file sinh ra và kết quả kiểm tra
+
+Đã chạy lại kiểm thử khi hoàn thiện: `node bypass_test.js` → **6/6 ca PASS** (`KẾT LUẬN: PASS toàn bộ`). `node measure.js` và `node server.js` đã được chạy để sinh `results.json` và chụp ảnh (ảnh trong `screenshots/`).
+
+| File / thư mục | Dữ liệu mẫu (cố định trong code) | Sinh ra khi chạy | Có trên GitHub |
+| --- | --- | --- | --- |
+| `public/index.html`, `public/app.js`, `public/styles.css`, `public/rules.js`, `validation.js` | Dữ liệu mẫu của form đăng ký (họ tên, email, mật khẩu, số điện thoại) và các luật kiểm tra hợp lệ — không phải dữ liệu người dùng thật | — | Có |
+| `measure.js` | 4 mức WAN cố định 0 / 50 / 150 / 400 ms và dữ liệu form mẫu; đo 2 cách làm (validate phía client vs phía server) | Ghi `results.json` | Có |
+| `bypass_test.js` | 6 payload mẫu (body rỗng, `{}`, giả mạo kiểu dữ liệu, `confirmPassword` khác, JSON hỏng, dữ liệu hợp lệ) gửi thẳng tới server | Ghi `bypass_test_output.log` | Có |
+| `server.js` | Lưu danh sách user trong RAM (không có DB), thêm độ trễ WAN giả lập bằng biến môi trường `WAN_LATENCY_MS` | In log ra console | Có |
+| `results.json`, `bypass_test_output.log`, `trace_output.log` | — | Kết quả các lần chạy thật (number đo được) | Có |
